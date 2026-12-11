@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Grano, cafetería de especialidad en Albacete | Ejemplo de web</title>
+<meta name="description" content="Web de ejemplo hecha por Román Moreno para un negocio inventado: Café Grano, cafetería de especialidad en Albacete.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17110d">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;display=swap">
+<link rel="stylesheet" href="../css/demo.css">
+</head>
+<body class="grano split">
+<a class="d-skip" href="#contenido">Saltar al contenido</a>
+
+<header class="d-top">
+  <a class="d-logo" href="#">Grano</a>
+  <nav class="d-links" aria-label="Secciones"><a href="#carta">Carta</a><a href="#horario">Horario</a></nav>
+  <a class="d-btn d-btn-s" href="#" data-demo="wa">Encargar para llevar</a>
+</header>
+
+<main id="contenido">
+<section class="d-hero d-hero-split">
+  <div class="d-media">
+    <video muted loop playsinline preload="none" poster="../media/fotos/cafe-poster.webp" aria-hidden="true"><source src="../media/video/cafe.mp4" type="video/mp4"></video>
+    <button class="d-vid" type="button" aria-label="Pausar el vídeo"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.5 2.2v11.6L13.6 8z"/></svg></button>
+  </div>
+  <div class="d-hero-copy">
+    <h1 class="d-h1">Buen café, sin prisa.</h1>
+    <p class="d-sub">Cafetería de especialidad en el centro de Albacete. Desayunos con pan de masa madre y bollería hecha cada mañana.</p>
+    <div class="d-ctas">
+      <a class="d-btn" href="#" data-demo="wa">Encargar para llevar</a>
+      <a class="d-btn d-btn-alt" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+</section>
+
+<section class="d-feats" aria-label="Lo que nos diferencia">
+  <ul>
+    <li><b>Tostado cada semana</b><span>Café de origen, en pequeños lotes, para que siempre esté fresco.</span></li>
+    <li><b>Desayunos hasta la una</b><span>Tostadas, bollería y zumo natural, también el fin de semana.</span></li>
+    <li><b>Leche vegetal sin suplemento</b><span>Avena, soja o almendra, al mismo precio que la de vaca.</span></li>
+  </ul>
+</section>
+
+<section class="d-menu" id="carta" aria-labelledby="carta-t">
+  <h2 class="d-h2" id="carta-t">La carta</h2>
+  <div class="d-groups">
+    <div class="d-group">
+      <h3>Cafés</h3>
+      <ul>
+        <li><div><b>Espresso</b></div><em>1,40 €</em></li>
+        <li><div><b>Cortado</b></div><em>1,60 €</em></li>
+        <li><div><b>Capuchino</b></div><em>2,40 €</em></li>
+        <li><div><b>Flat white</b><span>Doble de espresso con leche cremosa</span></div><em>2,60 €</em></li>
+        <li><div><b>Filtro del día</b><span>Pregunta por el origen de la semana</span></div><em>2,80 €</em></li>
+      </ul>
+    </div>
+    <div class="d-group">
+      <h3>Desayunos</h3>
+      <ul>
+        <li><div><b>Tostada de tomate y aceite</b><span>Pan de masa madre y aceite de la zona</span></div><em>2,50 €</em></li>
+        <li><div><b>Tostada de aguacate y huevo</b></div><em>5,50 €</em></li>
+        <li><div><b>Croissant de mantequilla</b></div><em>1,90 €</em></li>
+        <li><div><b>Bizcocho casero</b><span>Cambia cada día</span></div><em>2,20 €</em></li>
+      </ul>
+    </div>
+  </div>
+  <p class="d-note">Precios con IVA incluido.</p>
+</section>
+
+<section class="d-gallery" aria-label="Fotos">
+  <figure><img src="../media/fotos/cafe-latte.webp" alt="Café con leche con un dibujo en la espuma" loading="lazy" decoding="async"></figure>
+  <figure><img src="../media/fotos/cafe-local.webp" alt="Barra y estanterías del local" loading="lazy" decoding="async"></figure>
+  <figure><img src="../media/fotos/cafe-taza.webp" alt="Capuchino recién servido" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="d-info" id="horario">
+  <div>
+    <h2 class="d-h2">Horario</h2>
+    <dl class="d-hours">
+      <div><dt>Lunes a viernes</dt><dd>7:30 – 20:00</dd></div>
+      <div><dt>Sábados</dt><dd>9:00 – 20:00</dd></div>
+      <div><dt>Domingos</dt><dd>9:00 – 14:00</dd></div>
+    </dl>
+  </div>
+  <div class="d-place">
+    <h2 class="d-h2">Dónde estamos</h2>
+    <p>En el centro de Albacete, a dos calles de la plaza del Altozano.</p>
+    <a class="d-btn d-btn-alt" href="#" data-demo="map">Cómo llegar</a>
+  </div>
+</section>
+</main>
+
+<footer class="d-foot">
+  <p><b>Esto es un ejemplo.</b> Café Grano es un negocio inventado. Esta web la ha hecho <a href="../" target="_top">Román Moreno</a> para enseñar cómo podría quedar la tuya. Fotos y vídeo: Pexels.</p>
+  <a class="d-btn" href="../#contacto" target="_top">Quiero una web así</a>
+</footer>
+
+<div class="d-bar"><a class="d-btn" href="#" data-demo="wa">Encargar para llevar</a></div>
+<div class="d-toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/demo.js"></script>
+</body>
+</html>
