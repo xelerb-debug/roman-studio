@@ -308,42 +308,61 @@
     </div>
 
     <div class="ficha-grid">
-      <!-- Dibujo de una ficha en Maps. Cada parte (data-p) se marca al pasar
-           el ratón por la razón que la explica (data-r), a la derecha. -->
+      <!-- Dibujo de la ficha de Casa Alba en Google Maps, tal como se ve en el móvil.
+           Cada parte (data-p) se marca al pasar el ratón por la razón que la explica
+           (data-r). Los iconos de la lista son los mismos que salen en el móvil. -->
       <figure class="gmap" aria-hidden="true">
-        <svg class="gmap-map" data-p="mapa" viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice">
-          <rect width="480" height="230" fill="#e8ece4"/>
-          <path d="M268 0h212v120c-60 6-120-6-160-40-26-22-44-50-52-80z" fill="#d4e6cd"/>
-          <path d="M-10 182c90-26 170 18 260-12s160-60 240-40" fill="none" stroke="#bcd5f0" stroke-width="16" stroke-linecap="round"/>
-          <path d="M-10 58 490 104M150-10l-40 250M360-10l-18 250" fill="none" stroke="#fff" stroke-width="11"/>
-          <path d="M-10 140 490 150M250-10l10 250" fill="none" stroke="#fff" stroke-width="6"/>
-          <path d="M106 200C130 150 180 138 210 126s70-20 110-36" fill="none" stroke="#2c3ce6" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
-          <circle cx="104" cy="202" r="11" fill="#fff"/>
-          <circle cx="104" cy="202" r="7" fill="#2c3ce6"/>
-          <path d="M326 92c-12-14-22-25-22-38a22 22 0 0 1 44 0c0 13-10 24-22 38z" fill="#e5484d"/>
-          <circle cx="326" cy="54" r="8" fill="#fff"/>
-          <text x="356" y="60" font-size="17" font-weight="700" fill="#15171c" stroke="#fff" stroke-width="5" paint-order="stroke">Casa Alba</text>
-        </svg>
-        <div class="gmap-sheet">
-          <div class="gmap-pics" data-p="datos">
-            <img src="media/fotos/casa-ventana.webp" alt="" loading="lazy" decoding="async">
-            <img src="media/fotos/casa-terraza.webp" alt="" loading="lazy" decoding="async">
-            <img src="media/fotos/casa-desayuno.webp" alt="" loading="lazy" decoding="async">
+        <div class="phone"><div class="phone-screen gmap-screen">
+          <div class="gmap-top" data-p="mapa">
+            <svg class="gmap-map" viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="360" fill="#eef0ea"/>
+              <path d="M196 0h124v158c-36 8-72-4-92-30-18-24-26-62-32-128z" fill="#cfe6cb"/>
+              <path d="M-10 312c42-16 74-8 100 12 16 12 24 24 28 46H-10z" fill="#cfe6cb"/>
+              <path d="M-10 268c60-24 112 8 172-8s108-50 168-42" fill="none" stroke="#aad3f2" stroke-width="13" stroke-linecap="round"/>
+              <path d="M-10 120 330 150M60-10l32 380M252-10l-14 380" fill="none" stroke="#fff" stroke-width="5"/>
+              <path d="M-10 238 330 216M172-10l4 380" fill="none" stroke="#fff" stroke-width="9"/>
+              <path d="M-10 190c80-8 148 2 198-20s102-58 142-62" fill="none" stroke="#f5dc98" stroke-width="7"/>
+              <circle cx="40" cy="206" r="5" fill="#e5484d" stroke="#fff" stroke-width="2"/>
+              <circle cx="124" cy="148" r="5" fill="#e5484d" stroke="#fff" stroke-width="2"/>
+              <circle cx="276" cy="122" r="5" fill="#e5484d" stroke="#fff" stroke-width="2"/>
+              <circle cx="242" cy="262" r="5" fill="#e5484d" stroke="#fff" stroke-width="2"/>
+              <text x="14" y="176" font-size="12" font-weight="600" fill="#6b7079" stroke="#eef0ea" stroke-width="4" paint-order="stroke">Riopar</text>
+              <path d="M86 302 80.6 233.3 174 226.4l-1-27.4" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M86 302 80.6 233.3 174 226.4l-1-27.4" fill="none" stroke="#2c3ce6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="86" cy="302" r="15" fill="#2c3ce6" fill-opacity=".16"/>
+              <circle cx="86" cy="302" r="8" fill="#fff"/>
+              <circle cx="86" cy="302" r="5.5" fill="#2c3ce6"/>
+              <ellipse cx="173" cy="199" rx="7" ry="2.4" fill="#15171c" fill-opacity=".22"/>
+              <path d="M173 198c-11-13-19-22-19-33a19 19 0 0 1 38 0c0 11-8 20-19 33z" fill="#e5484d" stroke="#c5302f" stroke-width="1.2"/>
+              <circle cx="173" cy="165" r="6.5" fill="#fff"/>
+              <text x="198" y="171" font-size="14" font-weight="700" fill="#15171c" stroke="#fff" stroke-width="4" paint-order="stroke">Casa Alba</text>
+            </svg>
+            <span class="sb" style="--sb-bg:transparent;--sb-ink:#15171c">9:41</span>
+            <span class="gmap-q"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.3 15.3 4.6 4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>casa rural en Riopar</span>
           </div>
-          <b class="gmap-name">Casa Alba</b>
-          <span class="gmap-rate" data-p="resenas">4,9 <i>★★★★★</i> (38 reseñas)</span>
-          <span data-p="datos">Casa rural en Riopar. <span class="gmap-open">Abierto</span>, cierra a las 22:00</span>
-          <div class="gmap-btns" data-p="botones"><span class="on">Cómo llegar</span><span>Sitio web</span><span>WhatsApp</span></div>
-          <div class="gmap-review" data-p="resenas"><p>«Igual que en las fotos. Y el desayuno, de diez.»</p><small>Marta, hace 2 semanas</small></div>
-        </div>
+          <div class="gmap-sheet">
+            <i class="gmap-grab"></i>
+            <b class="gmap-name">Casa Alba</b>
+            <span class="gmap-rate" data-p="resenas">4,9 <i>★★★★★</i> (38)</span>
+            <span>Casa rural en Riopar</span>
+            <div class="gmap-btns" data-p="botones"><span class="on"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 21.6 12 12 21.6 2.4 12z" fill="currentColor"/><path class="go-k" d="M9.2 15.2v-3c0-.8.6-1.4 1.4-1.4h4.6m-2-2.2 2.2 2.2-2.2 2.2" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Cómo llegar</span><span><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 0 0-7.3 12.6l-1.1 4.2 4.3-1.1A8.4 8.4 0 1 0 12 3.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>WhatsApp</span><span><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 12h16.8M12 3.6c2.5 2.3 3.5 5.1 3.5 8.4s-1 6.1-3.5 8.4c-2.5-2.3-3.5-5.1-3.5-8.4s1-6.1 3.5-8.4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Sitio web</span></div>
+            <div class="gmap-pics" data-p="datos">
+              <img src="media/fotos/mini/casa-ventana.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <img src="media/fotos/mini/casa-terraza.webp" alt="" width="300" height="360" loading="lazy" decoding="async">
+              <img src="media/fotos/mini/casa-desayuno.webp" alt="" width="300" height="360" loading="lazy" decoding="async">
+            </div>
+            <span class="gmap-hours" data-p="datos"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.6V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="gmap-open">Abierto</span>, cierra a las 22:00</span></span>
+            <div class="gmap-review" data-p="resenas"><span class="gmap-av">M</span><p>«Igual que en las fotos. Y el desayuno, de diez.»</p><small>Marta, hace 2 semanas</small></div>
+          </div>
+        </div></div>
       </figure>
 
       <div class="ficha-copy">
         <ul class="why">
-          <li data-r="mapa"><h3>Sales en el mapa.</h3><p>Cuando alguien busca «casa rural en Riopar» o «cafetería cerca», Google enseña primero un mapa con unos pocos sitios. Una ficha completa tiene más papeletas de estar entre ellos.</p></li>
-          <li data-r="datos"><h3>Contesta antes de que pregunten.</h3><p>Horario, dirección, fotos y carta, a la vista. Menos mensajes de «¿abrís hoy?» y más clientes que llegan sabiendo a qué van.</p></li>
-          <li data-r="botones"><h3>Los lleva hasta tu puerta.</h3><p>Un toque en «Cómo llegar» y Maps les marca el camino. Otro en tu web o en WhatsApp, y ya te están escribiendo.</p></li>
-          <li data-r="resenas"><h3>Las reseñas hablan por ti.</h3><p>La gente se fía de lo que cuentan otros clientes. Te explico cómo pedir reseñas y cómo contestarlas, también las malas.</p></li>
+          <li data-r="mapa"><svg class="why-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.2-4.9-7-8.6-7-12.3a7 7 0 0 1 14 0c0 3.7-2.8 7.4-7 12.3z" fill="#e5484d"/><circle cx="12" cy="9.7" r="2.6" fill="#fff"/></svg><h3>Sales en el mapa.</h3><p>Cuando alguien busca «casa rural en Riopar» o «cafetería cerca», Google enseña primero un mapa con unos pocos sitios. Una ficha completa tiene más papeletas de estar entre ellos.</p></li>
+          <li data-r="datos"><svg class="why-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.6V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Contesta antes de que pregunten.</h3><p>Horario, dirección, fotos y carta, a la vista. Menos mensajes de «¿abrís hoy?» y más clientes que llegan sabiendo a qué van.</p></li>
+          <li data-r="botones"><svg class="why-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 21.6 12 12 21.6 2.4 12z" fill="currentColor"/><path class="go-k" d="M9.2 15.2v-3c0-.8.6-1.4 1.4-1.4h4.6m-2-2.2 2.2 2.2-2.2 2.2" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Los lleva hasta tu puerta.</h3><p>Un toque en «Cómo llegar» y Maps les marca el camino. Otro en tu web o en WhatsApp, y ya te están escribiendo.</p></li>
+          <li data-r="resenas"><svg class="why-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z" fill="#e3a008"/></svg><h3>Las reseñas hablan por ti.</h3><p>La gente se fía de lo que cuentan otros clientes. Te explico cómo pedir reseñas y cómo contestarlas, también las malas.</p></li>
         </ul>
         <div class="ficha-note">
           <p>Tener ficha en Google es gratis. Los 49 € son por dejarla completa: la categoría correcta, fotos retocadas, horario, carta o servicios, descripción y enlaces a tu web y a tu WhatsApp. Si ya tienes una, la reviso y la completo.</p>
