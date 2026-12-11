@@ -8,13 +8,47 @@
   /* Tu número de WhatsApp: prefijo de país + número, sin espacios ni "+" */
   var PHONE = '34634852066';
 
-  var PLANS = {
-    google: 'Ficha de Google (49 €)',
-    sencilla: 'Web sencilla (149 €)',
-    completa: 'Web completa (290 €)',
-    mantenimiento: 'Mantenimiento (12 €/mes)',
-    renovar: 'Renovar mi web'
+  /* Textos que escribe el código. La página en inglés (en/) usa los de "en". */
+  var TEXTS = {
+    es: {
+      plans: {
+        google: 'Ficha de Google (49 €)',
+        sencilla: 'Web sencilla (149 €)',
+        completa: 'Web completa (290 €)',
+        mantenimiento: 'Mantenimiento (12 €/mes)',
+        renovar: 'Renovar mi web'
+      },
+      pause: 'Pausar ', play: 'Reproducir ', video: 'el vídeo',
+      missing: 'Escribe tu nombre y el de tu negocio para que pueda preparar el mensaje.',
+      msg: function (nombre, negocio, lugar, plan, extra) {
+        return 'Hola, Román. Soy ' + nombre + ', de ' + negocio + (lugar ? ' (' + lugar + ')' : '') +
+          '. Me gustaría ver una web de muestra.' + (plan ? ' Me interesa: ' + plan + '.' : '') + (extra ? ' ' + extra : '');
+      },
+      opening: 'Abriendo WhatsApp con tu mensaje. Si no se abre, ',
+      clickHere: 'pulsa aquí',
+      orEmail: ' o escríbeme a xelerb@gmail.com.'
+    },
+    en: {
+      plans: {
+        google: 'Google Business Profile (€49)',
+        sencilla: 'Simple website (€149)',
+        completa: 'Full website (€290)',
+        mantenimiento: 'Maintenance (€12/month)',
+        renovar: 'Redesign my website'
+      },
+      pause: 'Pause ', play: 'Play ', video: 'the video',
+      missing: 'Write your name and your business name so I can prepare the message.',
+      msg: function (nombre, negocio, lugar, plan, extra) {
+        return 'Hi Román, I\'m ' + nombre + ', from ' + negocio + (lugar ? ' (' + lugar + ')' : '') +
+          '. I\'d like to see a sample website.' + (plan ? ' I\'m interested in: ' + plan + '.' : '') + (extra ? ' ' + extra : '');
+      },
+      opening: 'Opening WhatsApp with your message. If it doesn\'t open, ',
+      clickHere: 'tap here',
+      orEmail: ' or email me at xelerb@gmail.com.'
+    }
   };
+  var T = TEXTS[(document.documentElement.lang || 'es').slice(0, 2)] || TEXTS.es;
+  var PLANS = T.plans;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -68,7 +102,7 @@
 
   function labelBtn(btn, playing) {
     btn.classList.toggle('paused', !playing);
-    btn.setAttribute('aria-label', (playing ? 'Pausar ' : 'Reproducir ') + (btn.getAttribute('data-name') || 'el vídeo'));
+    btn.setAttribute('aria-label', (playing ? T.pause : T.play) + (btn.getAttribute('data-name') || T.video));
   }
 
   $$('[data-video]').forEach(function (btn) {
@@ -286,7 +320,9 @@
   var sw = $('#langSwitch');
   if (sw) {
     var lines = $$('#langLines li');
-    lines.forEach(function (li) { li.setAttribute('data-es', li.textContent); });
+    /* El texto que trae la página es el del idioma en que empieza el interruptor */
+    var startEn = sw.getAttribute('aria-checked') === 'true';
+    lines.forEach(function (li) { li.setAttribute(startEn ? 'data-en' : 'data-es', li.textContent); });
     sw.addEventListener('click', function () {
       var en = sw.getAttribute('aria-checked') !== 'true';
       sw.setAttribute('aria-checked', String(en));
@@ -320,7 +356,7 @@
       need.forEach(function (id) { $('#' + id).setAttribute('aria-invalid', String(missing.indexOf(id) !== -1)); });
       if (missing.length) {
         out.className = 'out err';
-        out.textContent = 'Escribe tu nombre y el de tu negocio para que pueda preparar el mensaje.';
+        out.textContent = T.missing;
         $('#' + missing[0]).focus();
         return;
       }
@@ -328,21 +364,20 @@
       var lugar = val('lugar');
       var plan = PLANS[planSelect.value];
       var extra = val('mensaje');
-      var msg = 'Hola, Román. Soy ' + val('nombre') + ', de ' + val('negocio') + (lugar ? ' (' + lugar + ')' : '') +
-        '. Me gustaría ver una web de muestra.' + (plan ? ' Me interesa: ' + plan + '.' : '') + (extra ? ' ' + extra : '');
+      var msg = T.msg(val('nombre'), val('negocio'), lugar, plan, extra);
       var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
 
       window.open(url, '_blank', 'noopener');
 
       out.className = 'out';
-      out.textContent = 'Abriendo WhatsApp con tu mensaje. Si no se abre, ';
+      out.textContent = T.opening;
       var link = document.createElement('a');
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = 'pulsa aquí';
+      link.textContent = T.clickHere;
       out.appendChild(link);
-      out.appendChild(document.createTextNode(' o escríbeme a xelerb@gmail.com.'));
+      out.appendChild(document.createTextNode(T.orEmail));
     });
   }
 })();
