@@ -12,10 +12,10 @@
   var TEXTS = {
     es: {
       plans: {
-        google: 'Ficha de Google (49 €)',
-        sencilla: 'Web sencilla (149 €)',
-        completa: 'Web completa (290 €)',
-        mantenimiento: 'Mantenimiento (12 €/mes)',
+        google: 'Ficha de Google (79 €)',
+        sencilla: 'Web sencilla (229 €)',
+        completa: 'Web completa (399 €)',
+        mantenimiento: 'Mantenimiento (39 €/mes)',
         renovar: 'Renovar mi web'
       },
       pause: 'Pausar ', play: 'Reproducir ', video: 'el vídeo',
@@ -30,10 +30,10 @@
     },
     en: {
       plans: {
-        google: 'Google Business Profile (€49)',
-        sencilla: 'Simple website (€149)',
-        completa: 'Full website (€290)',
-        mantenimiento: 'Maintenance (€12/month)',
+        google: 'Google Business Profile (€79)',
+        sencilla: 'Simple website (€229)',
+        completa: 'Full website (€399)',
+        mantenimiento: 'Maintenance (€39/month)',
         renovar: 'Redesign my website'
       },
       pause: 'Pause ', play: 'Play ', video: 'the video',
