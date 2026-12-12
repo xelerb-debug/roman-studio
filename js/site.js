@@ -8,7 +8,7 @@
   /* Tu número de WhatsApp: prefijo de país + número, sin espacios ni "+" */
   var PHONE = '34634852066';
 
-  /* Textos que escribe el código. La página en inglés (en/) usa los de "en". */
+  /* Textos que escribe el código. La página en inglés (en/) usa los de "en"; la rusa (ru/), los de "ru". */
   var TEXTS = {
     es: {
       plans: {
@@ -45,6 +45,24 @@
       opening: 'Opening WhatsApp with your message. If it doesn\'t open, ',
       clickHere: 'tap here',
       orEmail: ' or email me at xelerb@gmail.com.'
+    },
+    ru: {
+      plans: {
+        google: 'Карточка в Google (79 €)',
+        sencilla: 'Простой сайт (229 €)',
+        completa: 'Полный сайт (399 €)',
+        mantenimiento: 'Поддержка (39 €/мес)',
+        renovar: 'Обновить мой сайт'
+      },
+      pause: 'Поставить на паузу ', play: 'Включить ', video: 'видео',
+      missing: 'Напишите ваше имя и название бизнеса, чтобы я подготовил сообщение.',
+      msg: function (nombre, negocio, lugar, plan, extra) {
+        return 'Здравствуйте, Роман! Меня зовут ' + nombre + ', я из «' + negocio + '»' + (lugar ? ' (' + lugar + ')' : '') +
+          '. Хочу посмотреть пример сайта.' + (plan ? ' Меня интересует: ' + plan + '.' : '') + (extra ? ' ' + extra : '');
+      },
+      opening: 'Открываю WhatsApp с вашим сообщением. Если он не открылся, ',
+      clickHere: 'нажмите сюда',
+      orEmail: ' или напишите мне на xelerb@gmail.com.'
     }
   };
   var T = TEXTS[(document.documentElement.lang || 'es').slice(0, 2)] || TEXTS.es;

@@ -17,13 +17,16 @@
   --gris-noche: #a1a5ae;
   --linea-noche: #2b2d33;
 
-  --f: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Roboto Flex pone las letras rusas que Archivo no tiene (el enlace «Русский») */
+  --f: "Archivo", "Roboto Flex", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wrap: 1240px;
   --pad: clamp(20px, 5vw, 56px);
   --nav-h: 60px;
   --sec: clamp(88px, 12vw, 168px);
   --ease: cubic-bezier(.22, .7, .2, 1);
 }
+/* Página en ruso: toda en Roboto Flex, que tiene letras rusas y el mismo eje de anchura */
+:root:lang(ru) { --f: "Roboto Flex", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,6 +55,8 @@ h1, h2, h3 { font-weight: inherit; }
 /* ---------- Letras ---------- */
 .display { font-stretch: 125%; font-weight: 760; letter-spacing: -.045em; line-height: .9; }
 .h2 { font-size: clamp(38px, 6.4vw, 92px); font-stretch: 122%; font-weight: 730; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
+/* Si una palabra larga (en ruso hay muchas) no cabe, que salte de línea en vez de salirse */
+.display, .h2 { overflow-wrap: break-word; }
 .lead { max-width: 33em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: var(--gris); text-wrap: pretty; }
 [data-tone="dark"] .lead { color: var(--gris-noche); }
 .sec-head { display: grid; gap: clamp(18px, 2vw, 26px); margin-bottom: clamp(44px, 6vw, 88px); }
@@ -94,8 +99,17 @@ h1, h2, h3 { font-weight: inherit; }
 .links { display: flex; gap: 28px; }
 .links a { font-size: 15px; text-decoration: none; opacity: .82; transition: opacity .2s; }
 .links a:hover { opacity: 1; }
-/* Enlace al otro idioma: separado de las secciones por una rayita */
+/* Enlaces a los otros idiomas: separados de las secciones por una rayita */
 .links .lang { padding-left: 28px; border-left: 1px solid currentColor; border-left-color: color-mix(in srgb, currentColor 30%, transparent); }
+.links .lang + .lang { padding-left: 0; border-left: 0; }
+.links a { white-space: nowrap; }
+/* Con tres idiomas el menú es más largo: en pantallas medianas va más apretado */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav-in { gap: 20px; }
+  .links { gap: 16px; }
+  .links a { font-size: 14px; }
+  .links .lang { padding-left: 16px; }
+}
 .nav-cta { background: #fff; color: var(--grafito); }
 .nav.solid:not(.dark) .nav-cta { background: var(--tinta); color: #fff; }
 .menu { display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
